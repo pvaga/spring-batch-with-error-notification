@@ -9,7 +9,7 @@ import org.springframework.batch.core.JobExecution;
 import org.springframework.batch.core.JobExecutionListener;
 import org.springframework.batch.core.explore.JobExplorer;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
+import com.example.batchprocessing.config.AppEmailProperties;
 import org.springframework.context.ApplicationListener;
 import org.springframework.context.event.ContextClosedEvent;
 import org.springframework.scheduling.annotation.Async;
@@ -36,11 +36,8 @@ public class JobTrackingService implements JobExecutionListener, ApplicationList
     @Autowired
     private JobExplorer jobExplorer;
     
-    @Value("#{${app.email.job-specific}}")
-    private java.util.Map<String, java.util.Map<String, String>> jobSpecificConfig;
-    
-    @Value("${app.email.admin-notification.enabled:true}")
-    private boolean notificationsEnabled;
+    @Autowired
+    private AppEmailProperties appEmailProperties;
     
     // Track running jobs for shutdown hook
     private final Set<Long> runningJobExecutionIds = ConcurrentHashMap.newKeySet();
@@ -106,7 +103,7 @@ public class JobTrackingService implements JobExecutionListener, ApplicationList
                 tracking.setErrorDetails(errorDetails.toString());
                 
                 // Send notification email for failed jobs
-                if (notificationsEnabled) {
+                if (appEmailProperties.isAdminNotificationEnabled()) {
                     sendFailureNotification(tracking);
                 }
             }
@@ -148,7 +145,7 @@ public class JobTrackingService implements JobExecutionListener, ApplicationList
                         tracking.setUpdatedAt(LocalDateTime.now());
                         
                         // Send notification
-                        if (notificationsEnabled) {
+                        if (appEmailProperties.isAdminNotificationEnabled()) {
                             sendFailureNotification(tracking);
                         }
                         
@@ -190,11 +187,12 @@ public class JobTrackingService implements JobExecutionListener, ApplicationList
         try {
             // Get job-specific recipients if configured
             String recipients = null;
-            if (jobSpecificConfig != null && jobSpecificConfig.containsKey(tracking.getJobName())) {
-                recipients = jobSpecificConfig.get(tracking.getJobName()).get("notification-recipients");
+            if (appEmailProperties.getJobSpecific() != null && appEmailProperties.getJobSpecific().containsKey(tracking.getJobName())) {
+                recipients = appEmailProperties.getJobSpecific().get(tracking.getJobName()).get("notification-recipients");
                 log.debug("Using job-specific recipients for {}: {}", tracking.getJobName(), recipients);
             } else {
-                log.debug("Using default recipients for {}", tracking.getJobName());
+                recipients = appEmailProperties.getDefaultRecipients();
+                log.debug("Using default recipients for {}: {}", tracking.getJobName(), recipients);
             }
             
             // Send email notification
@@ -281,7 +279,7 @@ public class JobTrackingService implements JobExecutionListener, ApplicationList
                     trackingRepository.save(tracking);
                     
                     // Send notification
-                    if (notificationsEnabled) {
+                    if (appEmailProperties.isAdminNotificationEnabled()) {
                         sendFailureNotification(tracking);
                     }
                 }

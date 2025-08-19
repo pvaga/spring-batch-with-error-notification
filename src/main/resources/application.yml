@@ -6,7 +6,7 @@ spring:
     driverClassName: org.h2.Driver
   sql:
     init:
-      schema-locations: classpath:schema.sql
+      schema-locations: classpath:org/springframework/batch/core/schema-h2.sql,classpath:schema/job_execution_tracking_h2.sql
       data-locations: classpath:data.sql
       mode: always
   h2:
@@ -30,7 +30,7 @@ spring:
       default-statement-timeout: 30
   batch:
     jdbc:
-      initialize-schema: always
+      initialize-schema: never
     job:
       enabled: false # Disable automatic job execution at startup
   mail:
@@ -50,14 +50,14 @@ app:
   email:
     admin-notification:
       enabled: true
-      from: batch-notification@example.com
-      default-recipients: admin@example.com,support@example.com
+      from: pra.vaga@gmail.com
+      default-recipients: pra.vaga@gmail.com
     # Job-specific configurations can override default settings
     job-specific:
       sampleJob1:
-        notification-recipients: team1@example.com
+        notification-recipients: pra.vaga@gmail.com
       sampleJob2:
-        notification-recipients: team2@example.com
+        notification-recipients: pra.vaga@gmail.com
   document:
     api:
       base-url: http://document-service.internal/api/v1

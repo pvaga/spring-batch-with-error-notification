@@ -28,7 +28,7 @@
         FROM job_execution_tracking
         WHERE 
             status = 'RUNNING'
-            AND start_time < DATE_SUB(NOW(), INTERVAL #{thresholdMinutes} MINUTE)
+            AND start_time &lt; DATE_SUB(NOW(), INTERVAL #{thresholdMinutes} MINUTE)
         ORDER BY 
             start_time ASC
     </select>
@@ -42,16 +42,16 @@
             DAYOFWEEK(start_time) as day_of_week
         FROM 
             job_execution_tracking
-        WHERE 
+        WHERE
             status = 'FAILED'
-            AND start_time > DATE_SUB(NOW(), INTERVAL #{days} DAY)
+            AND start_time &gt; DATE_SUB(NOW(), INTERVAL #{days} DAY)
             <if test="jobName != null and jobName != ''">
                 AND job_name = #{jobName}
             </if>
         GROUP BY 
             job_name, DATE_FORMAT(start_time, '%H:00'), DAYOFWEEK(start_time)
         HAVING 
-            COUNT(*) > 1
+            COUNT(*) &lt; 1
         ORDER BY 
             failure_count DESC, job_name, day_of_week, hour_of_day
     </select>
