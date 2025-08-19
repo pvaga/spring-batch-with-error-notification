@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Business Notification</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        .header {
+            background-color: #4285f4;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px 5px 0 0;
+        }
+        .content {
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-top: none;
+        }
+        .item-list {
+            margin: 15px 0;
+        }
+        .item {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+        .item:last-child {
+            border-bottom: none;
+        }
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>Business Notification</h2>
+    </div>
+    <div class="content">
+        <p>This is a business notification with dynamic data:</p>
+        
+        <p><strong>Data:</strong> <span th:text="${testData}">Test Data</span></p>
+        
+        <h3>Items:</h3>
+        <div class="item-list">
+            <div class="item" th:each="item : ${items}" th:text="${item}">Item</div>
+        </div>
+    </div>
+    <div class="footer">
+        <p>This is an automated notification from the Spring Batch Processing System.</p>
+        <p>© 2025 Example Corp.</p>
+    </div>
+</body>
+</html>

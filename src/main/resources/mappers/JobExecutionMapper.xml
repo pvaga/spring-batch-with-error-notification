@@ -28,7 +28,7 @@
         FROM job_execution_tracking
         WHERE 
             status = 'RUNNING'
-            AND start_time &lt; DATE_SUB(NOW(), INTERVAL #{thresholdMinutes} MINUTE)
+            AND start_time &lt; DATEADD('MINUTE', -#{thresholdMinutes}, CURRENT_TIMESTAMP)
         ORDER BY 
             start_time ASC
     </select>
@@ -51,7 +51,7 @@
         GROUP BY 
             job_name, DATE_FORMAT(start_time, '%H:00'), DAYOFWEEK(start_time)
         HAVING 
-            COUNT(*) &lt; 1
+            COUNT(*) &gt; 1
         ORDER BY 
             failure_count DESC, job_name, day_of_week, hour_of_day
     </select>
