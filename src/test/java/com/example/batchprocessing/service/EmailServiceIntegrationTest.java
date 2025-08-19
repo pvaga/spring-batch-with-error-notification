@@ -39,7 +39,7 @@ import java.util.Map;
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
 @ActiveProfiles("test") // Use test profile with real email configuration
-@Import(TestMailConfig.class) // Import test mail configuration
+//@Import(TestMailConfig.class) // Import test mail configuration
 @Slf4j
 public class EmailServiceIntegrationTest {
     

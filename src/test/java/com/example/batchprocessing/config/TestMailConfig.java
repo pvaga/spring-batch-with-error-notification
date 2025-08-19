@@ -12,7 +12,7 @@ import java.util.Properties;
  * This configuration provides a real JavaMailSender for sending actual test emails.
  * The settings here override any conflicting settings in application-test.yml.
  */
-@TestConfiguration
+//@TestConfiguration
 public class TestMailConfig {
 
     /**
@@ -22,7 +22,7 @@ public class TestMailConfig {
      * Note: Credentials should be set via environment variables in a secure manner.
      * For local testing, you can use application-test.yml values.
      */
-    @Bean
+    //@Bean
     public JavaMailSender javaMailSender() {
         JavaMailSenderImpl mailSender = new JavaMailSenderImpl();
         
